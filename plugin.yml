@@ -1,0 +1,9 @@
+name: OrganicTools
+main: me.organic.tools.OrganicTools
+version: ${project.version}
+api-version: '1.21'
+description: Timed Organic Pickaxe / Axe / Shovel
+commands:
+  tools:
+    description: Manage Organic Tools (OP only)
+    usage: /tools <give|set|giveall|setall|take>
