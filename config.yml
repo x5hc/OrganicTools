@@ -1,0 +1,190 @@
+# ====================================================================
+#  OrganicTools  -  config.yml
+#  Everything about the tools is controlled here.
+#  Apply changes with:  /tools reload   (storage type needs a restart)
+#  Colors: &a &l ... and hex  &#RRGGBB
+#  Message texts / prefix are in messages.yml
+# ====================================================================
+
+settings:
+  storage:
+    # sqlite (default) or yaml
+    # If the chosen storage is empty and the other one has data, it is imported automatically.
+    type: sqlite
+    sqlite-file: data.db
+    yaml-file: data.yml
+  save-interval-seconds: 60
+  # how often the "Time:" line inside the item lore is refreshed (seconds)
+  lore-refresh-seconds: 300
+  # extra permission allowed to use /tools (OPs and console always can). Leave "" for OP only.
+  admin-permission: ""
+  # abilities (3x3, tree...) only work in survival mode
+  only-survival: true
+  time-format:
+    lifetime: "&aLifetime"
+    timed: "&e{value}"
+    units:
+      d: "d"
+      h: "h"
+      m: "m"
+      s: "s"
+
+# Action bar
+actionbar:
+  # shown when the player right-clicks with a tool
+  on-right-click:
+    enabled: true
+    format: "{tool} &8| &eTime left: &f{time}"
+  # shown automatically while the tool is in hand
+  while-holding:
+    enabled: false
+    interval-seconds: 5
+    format: "{tool} &8| &f{time}"
+
+# Warnings before a tool expires (only tools in an online player's inventory)
+warnings:
+  enabled: true
+  at-seconds: [3600, 600, 60, 10]
+
+# Effects for each event. Remove a block or set enabled: false to turn it off.
+# sound = any minecraft sound id, title = on-screen title, particle = Bukkit Particle name
+events:
+  give:
+    sound: {enabled: true, sound: "entity.experience_orb.pickup", volume: 1.0, pitch: 1.2}
+    title: {enabled: false, title: "{tool}", subtitle: "&7Time: {time}", fade-in: 10, stay: 40, fade-out: 10}
+    particle: {enabled: true, type: "HAPPY_VILLAGER", count: 20}
+    actionbar: ""
+  expire:
+    sound: {enabled: true, sound: "entity.item.break", volume: 1.0, pitch: 1.0}
+    title: {enabled: true, title: "&cTool expired", subtitle: "{tool}", fade-in: 10, stay: 40, fade-out: 10}
+    particle: {enabled: true, type: "SMOKE", count: 25}
+    actionbar: ""
+  warning:
+    sound: {enabled: true, sound: "block.note_block.pling", volume: 1.0, pitch: 1.0}
+    title: {enabled: false, title: "&c{tool}", subtitle: "&7expires in &e{time}", fade-in: 5, stay: 30, fade-out: 10}
+    particle: {enabled: false, type: "SMOKE", count: 5}
+    actionbar: "&c{tool} &7expires in &e{time}"
+  revoke:
+    sound: {enabled: true, sound: "entity.villager.no", volume: 1.0, pitch: 1.0}
+    title: {enabled: false, title: "", subtitle: "", fade-in: 5, stay: 30, fade-out: 10}
+    particle: {enabled: false, type: "SMOKE", count: 5}
+    actionbar: ""
+
+# Console commands run when ANY tool expires. Placeholders: {player} {tool_id} {uid}
+on-expire-commands: []
+
+# --------------------------------------------------------------------
+#  TOOLS
+#  The key (pickaxe / axe / shavle) is the tool ID used in commands.
+#  You can rename them or add as many new tools as you want.
+#
+#  ability.type:  AREA (radius x radius x depth), TREE (whole tree), NONE
+#  ability.blocks: a block is allowed if it is in `tag` OR matches `materials`
+#                  and is NOT in `blacklist`.  Wildcards: *_ORE, DEEPSLATE_*
+#  lore/name placeholders: {time} {mined} {id} {tool} {uid}
+# --------------------------------------------------------------------
+tools:
+  pickaxe:
+    enabled: true
+    aliases: []
+    material: NETHERITE_PICKAXE
+    name: "&2&lOrganic Pickaxe"
+    lore:
+      - "&7Mines a &a3x3 &7area"
+      - "&8(sneak = single block)"
+      - ""
+      - "&7Time: {time}"
+      - "&7Blocks mined: &f{mined}"
+    unbreakable: true
+    glow: false
+    custom-model-data: 0
+    hide-flags: []          # e.g. [HIDE_ATTRIBUTES, HIDE_UNBREAKABLE]
+    enchantments:
+      efficiency: 7
+      fortune: 5
+    ability:
+      type: AREA
+      radius: 1             # 1 = 3x3, 2 = 5x5, 3 = 7x7
+      depth: 1              # layers into the wall (1 = flat, 3 = 3x3x3)
+      max-blocks: 125
+      sneak-disables: true
+      auto-pickup: false    # drops go straight into the inventory
+      auto-smelt: false     # ores/sand/etc. are smelted when dropped
+      blocks:
+        tag: "mineable/pickaxe"
+        materials: []
+        blacklist: [BEDROCK, BARRIER, SPAWNER, "*_SPAWNER", REINFORCED_DEEPSLATE, END_PORTAL_FRAME, COMMAND_BLOCK, CHAIN_COMMAND_BLOCK, REPEATING_COMMAND_BLOCK, STRUCTURE_BLOCK, JIGSAW]
+    effects:
+      break-particle: {enabled: false, type: "CRIT", count: 3}
+      break-sound: {enabled: false, sound: "block.stone.break", volume: 0.6, pitch: 1.0}
+    on-expire-commands: []
+
+  axe:
+    enabled: true
+    aliases: []
+    material: NETHERITE_AXE
+    name: "&2&lOrganic Axe"
+    lore:
+      - "&7Cuts the &awhole tree"
+      - "&8(sneak = single block)"
+      - ""
+      - "&7Time: {time}"
+      - "&7Blocks mined: &f{mined}"
+    unbreakable: true
+    glow: false
+    custom-model-data: 0
+    hide-flags: []
+    enchantments:
+      efficiency: 7
+      unbreaking: 5
+    ability:
+      type: TREE
+      max-blocks: 256
+      tree-radius: 10       # max horizontal distance from the block you cut
+      break-leaves: false   # also remove the leaves of the tree
+      sneak-disables: true
+      auto-pickup: false
+      auto-smelt: false
+      blocks:
+        tag: "logs"
+        materials: []
+        blacklist: []
+    effects:
+      break-particle: {enabled: false, type: "CRIT", count: 3}
+      break-sound: {enabled: false, sound: "block.wood.break", volume: 0.6, pitch: 1.0}
+    on-expire-commands: []
+
+  shavle:
+    enabled: true
+    aliases: [shovel]
+    material: NETHERITE_SHOVEL
+    name: "&2&lOrganic Shovel"
+    lore:
+      - "&7Digs a &a3x3 &7area of dirt, sand, gravel..."
+      - "&8(sneak = single block)"
+      - ""
+      - "&7Time: {time}"
+      - "&7Blocks mined: &f{mined}"
+    unbreakable: true
+    glow: false
+    custom-model-data: 0
+    hide-flags: []
+    enchantments:
+      efficiency: 7
+      fortune: 5
+    ability:
+      type: AREA
+      radius: 1
+      depth: 1
+      max-blocks: 125
+      sneak-disables: true
+      auto-pickup: false
+      auto-smelt: false
+      blocks:
+        tag: "mineable/shovel"
+        materials: []
+        blacklist: [BEDROCK, BARRIER]
+    effects:
+      break-particle: {enabled: false, type: "CRIT", count: 3}
+      break-sound: {enabled: false, sound: "block.gravel.break", volume: 0.6, pitch: 1.0}
+    on-expire-commands: []

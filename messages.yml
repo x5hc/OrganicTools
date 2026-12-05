@@ -1,0 +1,54 @@
+# ====================================================================
+#  OrganicTools  -  messages.yml
+#  Set a message to "" to disable it. Colors: &a &l ... and &#RRGGBB
+#  {prefix} is replaced automatically in every message.
+# ====================================================================
+
+prefix: "&8[&2Organic&aTools&8] &r"
+
+no-permission: "{prefix}&cOnly operators can use this command."
+player-offline: "{prefix}&cPlayer not found / not online."
+unknown-tool: "{prefix}&cUnknown tool. Available: &f{tools}"
+invalid-time: "{prefix}&cInvalid time. Examples: 30s 5m 1h 2d 56h55m"
+invalid-number: "{prefix}&cNumber must be a whole number."
+tool-disabled: "{prefix}&cThis tool is disabled in config.yml."
+
+given: "{prefix}&aGave &f{amount}&a tool(s) for &f{time}&a to &f{players}"
+given-lifetime: "{prefix}&aGave &f{amount}&a lifetime tool(s) to &f{players}"
+received: "{prefix}&aYou received {tool} &afor &f{time}"
+received-lifetime: "{prefix}&aYou received {tool} &a(lifetime)"
+
+take-result: "{prefix}&aTaken &f{taken}&a from the player, &f{revoked}&a revoked from anywhere (they vanish when found)."
+tool-removed: "{prefix}&cA tool has been removed."
+expired: "{prefix}&cYour {tool} &chas expired."
+time-warning: "{prefix}&eYour {tool} &eexpires in &c{time}"
+
+reload-done: "{prefix}&aConfig and messages reloaded. &7(storage type changes need a restart)"
+
+edit-done: "{prefix}&aEdited &f{count}&a tool(s)."
+edit-none: "{prefix}&cThat player has no matching tool."
+edit-bad-enchant: "{prefix}&cUnknown enchantment: &f{value}"
+edit-bad-value: "{prefix}&cInvalid value."
+
+info-none: "{prefix}&cHold an Organic tool in your main hand."
+info:
+  - "&8&m-----&r &2Tool info &8&m-----"
+  - "&7Tool: {tool} &8(&f{id}&8)"
+  - "&7Time: {time}"
+  - "&7Blocks mined: &f{mined}"
+  - "&7Last owner: &f{owner}"
+  - "&7UID: &8{uid}"
+
+list-empty: "{prefix}&7No tools found."
+list-header: "{prefix}&aTools found: &f{count} &7(showing up to 30)"
+list-line: " &8- {tool} &8| &f{time} &8| &7mined &f{mined} &8| &7{owner}"
+
+usage:
+  - "&e/tools give <player|all> <tool|all> <time>"
+  - "&e/tools set <player|all> <tool|all> &7(lifetime)"
+  - "&e/tools giveall <tool|all> <time> &7(everyone online)"
+  - "&e/tools setall <tool|all> &7(everyone online, lifetime)"
+  - "&e/tools take <player|@none> <tool|all> <number>"
+  - "&e/tools edit <player> <tool|all> <time set|add|remove <time> | lifetime <true|false> | enchant <name> <level> | clearench | name <text|reset> | reset>"
+  - "&e/tools list [player]  &7|  /tools info  &7|  /tools reload"
+  - "&7Time examples: 30s 5m 1h 2d 100d 56h55m"
